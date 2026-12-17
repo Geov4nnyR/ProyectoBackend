@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro de Estudiantes - ITSQMET</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<main class="tarjeta">
+    <h1>Registro de Estudiantes</h1>
+    <p class="subtitulo">ITSQMET · Lenguajes de Programación 3</p>
+
+    <div class="alerta" th:if="${#fields.hasErrors('${estudiante.*}')}">
+        Revise los campos marcados: hay
+        <strong th:text="${#fields.errors('${estudiante.*}').size()}">0</strong> error(es).
+    </div>
+
+    <form th:action="@{/registro}" th:object="${estudiante}" method="post" novalidate>
+
+        <div class="campo">
+            <label for="nombres">Nombres</label>
+            <input type="text" th:field="*{nombres}" th:errorclass="invalido">
+            <span class="error" th:if="${#fields.hasErrors('nombres')}" th:errors="*{nombres}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="apellidos">Apellidos</label>
+            <input type="text" th:field="*{apellidos}" th:errorclass="invalido">
+            <span class="error" th:if="${#fields.hasErrors('apellidos')}" th:errors="*{apellidos}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="cedula">Cédula</label>
+            <input type="text" th:field="*{cedula}" maxlength="10" th:errorclass="invalido">
+            <span class="error" th:if="${#fields.hasErrors('cedula')}" th:errors="*{cedula}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" th:field="*{correo}" th:errorclass="invalido">
+            <span class="error" th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="celular">Celular</label>
+            <input type="text" th:field="*{celular}" maxlength="10" placeholder="09XXXXXXXX" th:errorclass="invalido">
+            <span class="error" th:if="${#fields.hasErrors('celular')}" th:errors="*{celular}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="fechaNacimiento">Fecha de nacimiento</label>
+            <input type="date" th:field="*{fechaNacimiento}" th:errorclass="invalido">
+            <span class="error" th:if="${#fields.hasErrors('fechaNacimiento')}" th:errors="*{fechaNacimiento}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="carrera">Carrera</label>
+            <select th:field="*{carrera}" th:errorclass="invalido">
+                <option value="">-- Seleccione --</option>
+                <option th:each="c : ${carreras}" th:value="${c}" th:text="${c}"></option>
+            </select>
+            <span class="error" th:if="${#fields.hasErrors('carrera')}" th:errors="*{carrera}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="nivel">Nivel</label>
+            <input type="number" th:field="*{nivel}" th:errorclass="invalido">
+            <span class="error" th:if="${#fields.hasErrors('nivel')}" th:errors="*{nivel}"></span>
+        </div>
+
+        <div class="campo">
+            <label for="contrasena">Contraseña</label>
+            <input type="password" th:field="*{contrasena}" th:errorclass="invalido">
+            <span class="error" th:if="${#fields.hasErrors('contrasena')}" th:errors="*{contrasena}"></span>
+        </div>
+
+        <div class="campo campo-check">
+            <label><input type="checkbox" th:field="*{aceptaTerminos}"> Acepto los términos y condiciones</label>
+            <span class="error" th:if="${#fields.hasErrors('aceptaTerminos')}" th:errors="*{aceptaTerminos}"></span>
+        </div>
+
+        <button type="submit">Registrar</button>
+    </form>
+</main>
+</body>
+</html>

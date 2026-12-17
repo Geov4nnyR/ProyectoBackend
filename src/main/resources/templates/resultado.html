@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Registro exitoso</title>
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</head>
+<body>
+<main class="tarjeta">
+    <h1 th:text="${mensaje}">Registro exitoso</h1>
+    <table class="datos" th:object="${estudiante}">
+        <tr><th>Nombres</th><td th:text="*{nombres}"></td></tr>
+        <tr><th>Apellidos</th><td th:text="*{apellidos}"></td></tr>
+        <tr><th>Cédula</th><td th:text="*{cedula}"></td></tr>
+        <tr><th>Correo</th><td th:text="*{correo}"></td></tr>
+        <tr><th>Celular</th><td th:text="*{celular}"></td></tr>
+        <tr><th>Fecha de nacimiento</th><td th:text="*{fechaNacimiento}"></td></tr>
+        <tr><th>Carrera</th><td th:text="*{carrera}"></td></tr>
+        <tr><th>Nivel</th><td th:text="*{nivel}"></td></tr>
+        <tr><th>Términos</th><td>Aceptados</td></tr>
+    </table>
+    <a class="boton" th:href="@{/registro}">Registrar otro estudiante</a>
+</main>
+</body>
+</html>
